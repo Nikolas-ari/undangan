@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Undangan Pernikahan Rista & Pian</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Font Kombinasi Romantic Elegant -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=Great+Vibes&family=Allura&family=Alex+Brush&display=swap" rel="stylesheet">
+    <style>
+        .font-dancing {
+            font-family: 'Dancing Script', cursive;
+        }
+        .font-crimson {
+            font-family: 'Crimson Text', serif;
+        }
+        .font-vibes {
+            font-family: 'Great Vibes', cursive;
+        }
+        .font-allura {
+            font-family: 'Allura', cursive;
+        }
+        .font-alex {
+            font-family: 'Alex Brush', cursive;
+        }
+    </style>
+</head>
+
+<body class="font-crimson bg-gray-50">
+    <!-- Music Player -->
+    <div id="musicPlayer" class="fixed top-4 right-4 z-50 bg-white rounded-full shadow-lg p-3 cursor-pointer hover:scale-110 transition-transform">
+        <svg id="playIcon" class="w-6 h-6 text-[#C9A690]" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/>
+        </svg>
+        <svg id="pauseIcon" class="w-6 h-6 text-[#C9A690] hidden" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M5.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75A.75.75 0 007.25 3h-1.5zM12.75 3a.75.75 0 00-.75.75v12.5c0 .414.336.75.75.75h1.5a.75.75 0 00.75-.75V3.75a.75.75 0 00-.75-.75h-1.5z"/>
+        </svg>
+    </div>
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Opening Cover -->
+    <div id="openingCover" class="fixed inset-0 bg-gradient-to-br from-[#F5E6E8] to-[#E8D5C4] z-50 flex items-center justify-center">
+        <div class="text-center px-4 animate-fade-in">
+            <div class="mb-8">
+                <img src="berdua.jpeg" alt="Divider" class="w-32 mx-auto opacity-80">
+            </div>
+            <h2 class="font-allura text-5xl md:text-6xl text-[#C9A690] mb-4">The Wedding of</h2>
+            <h1 class="font-dancing text-6xl md:text-8xl font-bold text-[#2C2C2C] mb-2">Rista & Pian</h1>
+            <p class="font-crimson text-xl text-[#6C6C6C] mb-8 italic">22 Agustus 2026</p>
+            <button id="openInvitation" class="bg-[#C9A690] text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#B89580] transition-all transform hover:scale-105 shadow-lg font-crimson">
+                Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-40 z-10"></div>
+        <img src="berdua.jpeg" alt="Rista & Pian" class="absolute inset-0 w-full h-full object-cover">
+        <div class="relative z-20 text-center text-white px-4 animate-fade-in-up">
+            <p class="font-crimson text-sm md:text-base tracking-widest mb-4 opacity-90 uppercase">The Wedding of</p>
+            <h1 class="font-dancing text-7xl md:text-9xl font-bold mb-4">Rista & Pian</h1>
+            <div class="flex items-center justify-center gap-4 mb-6">
+                <div class="h-px w-16 bg-white opacity-50"></div>
+                <p class="font-crimson text-xl md:text-2xl italic">22 • 08 • 2026</p>
+                <div class="h-px w-16 bg-white opacity-50"></div>
+            </div>
+            <p class="font-allura text-4xl md:text-5xl opacity-90 leading-relaxed">"Dan di antara tanda-tanda kekuasaan-Nya<br>ialah Dia menciptakan untukmu pasangan"</p>
+        </div>
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20 animate-bounce">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Couple Section -->
+    <section class="py-20 px-4 bg-white">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16 animate-on-scroll">
+                <h2 class="font-dancing text-5xl md:text-6xl font-bold text-[#2C2C2C] mb-8">Mempelai</h2>
+                
+                <!-- Button Elegan dengan Kata-kata Undangan -->
+                <div class="max-w-4xl mx-auto mb-8">
+                    <div class="relative group">
+                        <!-- Glowing Border Effect -->
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#C9A690] via-[#D4B5A0] to-[#C9A690] rounded-2xl blur-xl opacity-30 group-hover:opacity-50 transition-opacity duration-500"></div>
+                        
+                        <!-- Main Content -->
+                        <div class="relative bg-white p-8 md:p-12 rounded-2xl shadow-xl border-2 border-[#C9A690]/20">
+                            <!-- Decorative Top Icon -->
+                            <div class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                                <div class="bg-gradient-to-br from-[#C9A690] to-[#B89580] p-4 rounded-full shadow-lg">
+                                    <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10 3.22l-.61-.6a5.5 5.5 0 0 0-7.78 7.77L10 18.78l8.39-8.4a5.5 5.5 0 0 0-7.78-7.77l-.61.61z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            
+                            <!-- Decorative Corner Elements -->
+                            <div class="absolute top-3 left-3 w-16 h-16 border-t-2 border-l-2 border-[#C9A690] opacity-30 rounded-tl-2xl"></div>
+                            <div class="absolute bottom-3 right-3 w-16 h-16 border-b-2 border-r-2 border-[#C9A690] opacity-30 rounded-br-2xl"></div>
+                            
+                            <!-- Text Content -->
+                            <p class="font-crimson italic text-[#2C2C2C] text-lg md:text-xl leading-relaxed pt-4">
+                                Dengan memohon rahmat dari Tuhan, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami
+                            </p>
+                            
+                            <!-- Decorative Line -->
+                            <div class="mt-6 flex items-center justify-center gap-3">
+                                <span class="w-12 h-0.5 bg-gradient-to-r from-transparent to-[#C9A690]"></span>
+                                <span class="w-3 h-3 rounded-full bg-[#C9A690] animate-pulse"></span>
+                                <span class="w-12 h-0.5 bg-gradient-to-l from-transparent to-[#C9A690]"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Bride -->
+                <div class="text-center animate-on-scroll">
+                    <div class="mb-6 relative inline-block">
+                        <div class="w-64 h-64 mx-auto rounded-full overflow-hidden border-8 border-[#F5E6E8] shadow-xl">
+                            <img src="kkitak.jpeg" alt="Rista" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <h3 class="font-dancing text-5xl md:text-6xl font-bold text-[#2C2C2C] mb-3">Rista</h3>
+                    <p class="font-crimson text-lg text-[#6C6C6C] mb-4 italic">Putri dari<br>Bapak Mikael Dowas & Ibu Bibiana Malini</p>
+                    <div class="flex justify-center gap-4">
+                    
+                    </div>
+                </div>
+
+                <!-- Groom -->
+                <div class="text-center animate-on-scroll">
+                    <div class="mb-6 relative inline-block">
+                        <div class="w-64 h-64 mx-auto rounded-full overflow-hidden border-8 border-[#E8D5C4] shadow-xl">
+                            <img src="kaepian.jpeg" alt="Pian" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <h3 class="font-dancing text-5xl md:text-6xl font-bold text-[#2C2C2C] mb-3">Pian</h3>
+                    <p class="font-crimson text-lg text-[#6C6C6C] mb-4 italic">Putra dari<br>Bapak [Nama Ayah] & Ibu [Nama Ibu]</p>
+                    <div class="flex justify-center gap-4">
+    
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Details -->
+    <section class="py-20 px-4 bg-gradient-to-br from-[#F5E6E8] to-[#E8D5C4]">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16 animate-on-scroll">
+                <img src="berdua.jpeg" alt="Divider" class="w-24 mx-auto mb-6 opacity-70">
+                <h2 class="font-dancing text-5xl md:text-6xl font-bold text-[#2C2C2C] mb-4">Acara Pernikahan</h2>
+                <p class="font-crimson text-lg text-[#6C6C6C] italic leading-relaxed">Merupakan suatu kehormatan dan kebahagiaan bagi kami<br>apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <!-- Akad Nikah -->
+                <div class="bg-white rounded-2xl shadow-xl p-8 text-center animate-on-scroll hover:shadow-2xl transition-shadow">
+                    <div class="w-20 h-20 bg-[#F5E6E8] rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-[#C9A690]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-dancing text-4xl font-bold text-[#2C2C2C] mb-4">Akad Nikah</h3>
+                    <div class="space-y-3 text-[#6C6C6C]">
+                        <p class="font-crimson text-lg italic">
+                            <span class="font-semibold text-[#2C2C2C]">Sabtu, 22 Agustus 2025</span>
+                        </p>
+                        <p class="font-crimson text-base">Pukul 09.00 - 12.00</p>
+                        <div class="pt-4">
+                            <img src="akad.jpg" alt="Rings" class="w-full h-48 object-cover rounded-lg">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resepsi -->
+                <div class="bg-white rounded-2xl shadow-xl p-8 text-center animate-on-scroll hover:shadow-2xl transition-shadow">
+                    <div class="w-20 h-20 bg-[#E8D5C4] rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-[#C9A690]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="font-dancing text-4xl font-bold text-[#2C2C2C] mb-4">Resepsi</h3>
+                    <div class="space-y-3 text-[#6C6C6C]">
+                        <p class="font-crimson text-lg italic">
+                            <span class="font-semibold text-[#2C2C2C]">Sabtu, 22 Agustus 2025</span>
+                        </p>
+                        <p class="font-crimson text-base">Pukul 18.00 - Selesai</p>
+                        <div class="pt-4">
+                            <img src="resepsi.jpg" alt="Decoration" class="w-full h-48 object-cover rounded-lg">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Venue -->
+            <div class="bg-white rounded-2xl shadow-xl p-8 animate-on-scroll">
+                <div class="text-center mb-6">
+                    <h3 class="font-dancing text-4xl font-bold text-[#2C2C2C] mb-3">Lokasi Acara</h3>
+                    <p class="font-crimson text-lg text-[#6C6C6C] italic">Lapangan Beo Bate Elor Kampung Ngkarang</p>
+                </div>
+                <div class="mb-6">
+                    <img src="lokasi.jpeg" alt="Venue" class="w-full h-64 object-cover rounded-lg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="py-20 px-4 bg-gradient-to-br from-[#F5E6E8] to-[#E8D5C4]">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16 animate-on-scroll">
+                <img src="love.jpg" alt="Divider" class="w-24 mx-auto mb-6 opacity-70">
+                <h2 class="font-dancing text-5xl md:text-6xl font-bold text-[#2C2C2C] mb-4">Galeri Foto</h2>
+                <p class="font-crimson text-lg text-[#6C6C6C] italic">Momen indah kami bersama</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="animate-on-scroll overflow-hidden rounded-lg shadow-lg hover:scale-105 transition-transform cursor-pointer">
+                    <img src="berdua1.jpeg" alt="Gallery 1" class="w-full h-64 object-cover">
+                </div>
+                <div class="animate-on-scroll overflow-hidden rounded-lg shadow-lg hover:scale-105 transition-transform cursor-pointer">
+                    <img src="berdua2.jpeg" alt="Gallery 2" class="w-full h-64 object-cover">
+                </div>
+                <div class="animate-on-scroll overflow-hidden rounded-lg shadow-lg hover:scale-105 transition-transform cursor-pointer">
+                    <img src="berdua3.jpeg" alt="Gallery 3" class="w-full h-64 object-cover">
+                </div>
+                <div class="animate-on-scroll overflow-hidden rounded-lg shadow-lg hover:scale-105 transition-transform cursor-pointer">
+                    <img src="berdua4.jpeg" alt="Gallery 4" class="w-full h-64 object-cover">
+                </div>
+                <div class="animate-on-scroll overflow-hidden rounded-lg shadow-lg hover:scale-105 transition-transform cursor-pointer">
+                    <img src="berdua.jpeg" alt="Gallery 5" class="w-full h-64 object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map -->
+    <section class="py-20 px-4 bg-white">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16 animate-on-scroll">
+                <img src="lokasi.jpeg" alt="Divider" class="w-24 mx-auto mb-6 opacity-70">
+                <h2 class="font-dancing text-5xl md:text-6xl font-bold text-[#2C2C2C] mb-4">Lokasi</h2>
+                <p class="font-crimson text-lg text-[#6C6C6C] mb-6 italic">Lapangan Beo Bate elor<br>Kampung Ngkarang</p>
+                <a href="https://maps.app.goo.gl/PS58SjSaMgmaboxu5" target="_blank" class="inline-block bg-[#C9A690] text-white px-6 py-3 rounded-lg font-semibold hover:bg-[#B89580] transition-all transform hover:scale-105 shadow-lg font-crimson">
+                    Buka di Google Maps
+                </a>
+            </div>
+            <div class="animate-on-scroll rounded-2xl overflow-hidden shadow-2xl">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3948.8!2d120.672848!3d-8.434597!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zOMKwMjYnMDQuNiJTIDEyMMKwNDAnMjIuMyJF!5e0!3m2!1sid!2sid!4v1234567890" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-4 bg-[#2C2C2C] text-white">
+        <div class="container mx-auto max-w-4xl text-center">
+            <img src="t.gif" alt="Divider" class="w-24 mx-auto mb-6 opacity-50">
+            <h3 class="font-dancing text-4xl font-bold mb-4">Terima Kasih</h3>
+            <p class="font-crimson text-gray-300 mb-6 text-lg italic leading-relaxed">Merupakan suatu kehormatan dan kebahagiaan bagi kami<br>apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kami.</p>
+            <p class="font-allura text-5xl mb-6">Rista & Pian</p>
+            <div class="flex justify-center gap-6 mb-6">
+            
+            </div>
+            <p class="font-crimson text-sm text-gray-400">© 2026 Rista & Pian Wedding ❤️</p>
+        </div>
+    </footer>
+
+    <script>
+/* =============================
+   OPEN INVITATION + MUSIC
+============================= */
+const openBtn = document.getElementById("openInvitation");
+const openingCover = document.getElementById("openingCover");
+const bgMusic = document.getElementById("bgMusic");
+const playIcon = document.getElementById("playIcon");
+const pauseIcon = document.getElementById("pauseIcon");
+const musicPlayer = document.getElementById("musicPlayer");
+
+openBtn.addEventListener("click", () => {
+  // Tambahkan animasi zoom out dan fade
+  openingCover.style.transition = "all 1s ease-in-out";
+  openingCover.style.transform = "scale(0.8)";
+  openingCover.style.opacity = "0";
+  
+  setTimeout(() => {
+    openingCover.style.display = "none";
+  }, 1000);
+
+  // Animasi fade in untuk konten utama
+  const heroSection = document.getElementById("hero");
+  heroSection.style.opacity = "0";
+  heroSection.style.transform = "scale(0.95)";
+  heroSection.style.transition = "all 1.2s ease-out";
+  
+  setTimeout(() => {
+    heroSection.style.opacity = "1";
+    heroSection.style.transform = "scale(1)";
+  }, 500);
+
+  bgMusic.play();
+  playIcon.classList.add("hidden");
+  pauseIcon.classList.remove("hidden");
+
+  startRose();
+});
+
+/* =============================
+   PLAY / PAUSE MUSIC
+============================= */
+musicPlayer.addEventListener("click", () => {
+  if (bgMusic.paused) {
+    bgMusic.play();
+    playIcon.classList.add("hidden");
+    pauseIcon.classList.remove("hidden");
+  } else {
+    bgMusic.pause();
+    playIcon.classList.remove("hidden");
+    pauseIcon.classList.add("hidden");
+  }
+});
+
+/* =============================
+   ANIMATE ON SCROLL
+============================= */
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("animate-active");
+      }
+    });
+  },
+  { threshold: 0.2 }
+);
+
+document.querySelectorAll(".animate-on-scroll").forEach(el => {
+  observer.observe(el);
+});
+
+/* =============================
+   COUNTDOWN
+============================= */
+const weddingDate = new Date("2025-02-15T08:00:00").getTime();
+
+setInterval(() => {
+  const now = new Date().getTime();
+  const distance = weddingDate - now;
+
+  if (distance < 0) return;
+
+  const daysEl = document.getElementById("days");
+  const hoursEl = document.getElementById("hours");
+  const minutesEl = document.getElementById("minutes");
+  const secondsEl = document.getElementById("seconds");
+
+  if (daysEl) daysEl.innerText = Math.floor(distance / (1000 * 60 * 60 * 24));
+  if (hoursEl) hoursEl.innerText = Math.floor((distance / (1000 * 60 * 60)) % 24);
+  if (minutesEl) minutesEl.innerText = Math.floor((distance / (1000 * 60)) % 60);
+  if (secondsEl) secondsEl.innerText = Math.floor((distance / 1000) % 60);
+}, 1000);
+
+/* =============================
+   BUNGA MAWAR JATUH 🌹
+============================= */
+function startRose() {
+  setInterval(() => {
+    const rose = document.createElement("div");
+    rose.innerHTML = "🌹";
+    rose.style.position = "fixed";
+    rose.style.top = "-40px";
+    rose.style.left = Math.random() * 100 + "vw";
+    rose.style.fontSize = Math.random() * 12 + 18 + "px";
+    rose.style.opacity = Math.random();
+    rose.style.pointerEvents = "none";
+    rose.style.zIndex = "40";
+
+    const duration = Math.random() * 5 + 5;
+    rose.style.animation = `fall ${duration}s linear`;
+
+    document.body.appendChild(rose);
+
+    setTimeout(() => rose.remove(), duration * 1000);
+  }, 500);
+}
+
+/* =============================
+   FALL ANIMATION
+============================= */
+const style = document.createElement("style");
+style.innerHTML = `
+@keyframes fall {
+  to {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.9s ease;
+}
+.animate-on-scroll.animate-active {
+  opacity: 1;
+  transform: translateY(0);
+}
+`;
+document.head.appendChild(style);
+</script>
+
+</body>
+
+</html>
